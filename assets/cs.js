@@ -125,3 +125,25 @@ document.querySelectorAll('.compare').forEach(function(c){
     io.observe(c);
   }
 });
+/* holiday-hours:start */
+/* Holiday hours, shown wherever the site lists its opening hours. Dates are Florida dates; a day drops off by itself once it is over. */
+(function(){
+  var DAYS=[
+    {d:'2026-12-31',en:['New Year’s Eve','9:00 am to 5:00 pm','9 am to 5 pm'],es:['Fin de Año','9:00 am a 5:00 pm','9 am a 5 pm']},
+    {d:'2027-01-01',en:['New Year’s Day','9:00 am to 5:00 pm','9 am to 5 pm'],es:['Año Nuevo','9:00 am a 5:00 pm','9 am a 5 pm']}
+  ];
+  var ES=(document.documentElement.lang||'').indexOf('es')===0, today='';
+  try{ today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }catch(e){}
+  var rows=DAYS.filter(function(x){ return x.d>=today; }).map(function(x){ return ES?x.es:x.en; });
+  if(!rows.length) return;
+  function row(box,tag){ rows.forEach(function(r){ var e=document.createElement(tag); e.className='holiday';
+    [r[0],r[1]].forEach(function(t){ var s=document.createElement('span'); s.textContent=t; e.appendChild(s); }); box.appendChild(e); }); }
+  function lines(p){ if(!p||p.tagName!=='P') return; rows.forEach(function(r){ var b=document.createElement('strong'); b.className='holiday';
+    b.textContent=r[0]+': '+r[2]; p.appendChild(document.createElement('br')); p.appendChild(b); }); }
+  document.querySelectorAll('.visit .hours').forEach(function(b){ row(b,'div'); });
+  document.querySelectorAll('.close7-hours').forEach(function(b){ row(b,'li'); });
+  document.querySelectorAll('h2,h3,summary').forEach(function(h){
+    if(/^(Hours|Horario|What are your hours\?|\u00bfCu\u00e1l es su horario\?)$/.test(h.textContent.trim())) lines(h.nextElementSibling); });
+  window.csHoliday=rows.map(function(r){ return r[0]+': '+r[2]+'. '; }).join('')+(ES?'El resto de los d\u00edas, el horario de siempre. ':'Other days, our normal hours: ');
+})();
+/* holiday-hours:end */

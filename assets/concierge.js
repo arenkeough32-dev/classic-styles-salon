@@ -18,7 +18,7 @@
     fallback:"Good question. The quickest way to get an exact answer is to ask a stylist: call or text (727) 487-4475."
   };
   var KB = ES ? [
-    [/hora|abre|cierra|domingo|lunes|s[aá]bado/i,'Martes a viernes de 9:00 am a 5:00 pm, y sábado de 9:00 am a 3:00 pm. Domingo y lunes cerrado.','¿Horario?'],
+    [/hora|abre|cierra|domingo|lunes|s[aá]bado|navidad|a[nñ]o nuevo|feriado/i,(window.csHoliday||'')+'Martes a viernes de 9:00 am a 5:00 pm, y sábado de 9:00 am a 3:00 pm. Domingo y lunes cerrado.','¿Horario?'],
     [/precio|cu[aá]nto|cuesta|corte/i,'Los cortes empiezan en $25 y el color en $60. Los demás servicios se cotizan en una consulta rápida y gratis.','¿Precios?'],
     [/sin cita|walk|llegar/i,'Sí, aceptamos clientes sin cita de martes a sábado. Para asegurar su silla, llame o envíe un texto antes.','¿Sin cita?'],
     [/estacion|parqu|parking/i,'Estacionamiento al costado del salón, en 4116 Grand Blvd, con entrada por enfrente o por atrás (Unidad 1).','¿Estacionamiento?'],
@@ -26,7 +26,7 @@
     [/espa[nñ]ol|aury/i,'¡Claro! Aury habla español. Pida por ella al llamar.','¿Hablan español?'],
     [/donde|direcci|ubica/i,'4116 Grand Blvd, Unit 1, New Port Richey, FL 34652.','¿Dónde están?']
   ] : [
-    [/hour|open|close|sunday|monday|saturday|today/i,'Tuesday to Friday 9 am to 5 pm, and Saturday 9 am to 3 pm. Closed Sunday and Monday.','Hours?'],
+    [/hour|open|close|sunday|monday|saturday|today|christmas|new year/i,(window.csHoliday||'')+'Tuesday to Friday 9 am to 5 pm, and Saturday 9 am to 3 pm. Closed Sunday and Monday.','Hours?'],
     [/balayage|color|colour|highlight|gray|grey|blonde/i,'Color, highlights and balayage start at $60, and every color service starts with a free consult. You can preview a shade on yourself with our live color mirror.','Color & balayage?'],
     [/price|cost|how much|\$|cheap|haircut|trim/i,'Haircuts start at $25 and color starts at $60. Everything else is quoted in a quick free consultation, and we quote the price before we start.','Prices?'],
     [/walk|appointment|same day|today/i,'Yes, walk-ins are welcome Tuesday to Saturday. Call or text ahead to guarantee your chair.','Walk-ins?'],
